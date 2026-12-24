@@ -43,7 +43,7 @@ export function StickyHeader({ currentPage, menuOpen, onMenuOpen }: StickyHeader
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
-                  className="nav-link"
+                  className={item.id === 'request-demo' ? 'nav-link nav-link--cta' : 'nav-link'}
                   href={item.href}
                   aria-current={item.id === currentPage ? 'page' : undefined}
                 >

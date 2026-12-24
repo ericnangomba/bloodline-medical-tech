@@ -2,7 +2,6 @@ import type { ReactElement } from 'react'
 import {
   MOBILE_HEALTHCARE_HERO,
   MOBILE_HEALTHCARE_ITEMS,
-  MOBILE_HEALTHCARE_PHOTOS,
   MOBILE_HEALTHCARE_SECTION,
   PHOTOS,
   WHY_BLOODLINE,
@@ -10,7 +9,7 @@ import {
 import { PageShell } from '../components/PageShell'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
-import { photoFor } from '../data/photoFor'
+import { SolutionGrid } from '../components/SolutionGrid'
 import { ContactFooter } from './ContactFooter'
 
 /**
@@ -37,7 +36,7 @@ export function MobileHealthcarePage(): ReactElement {
             </div>
             <PhotoFigure
               photo={PHOTOS.emergencyResponse}
-              aspect="4 / 5"
+              aspect="4 / 3"
               eager
               className="solutions-hero__figure"
             />
@@ -52,21 +51,7 @@ export function MobileHealthcarePage(): ReactElement {
               </h2>
             </div>
 
-            <div className="solution-bands">
-              {MOBILE_HEALTHCARE_ITEMS.map((item, i) => (
-                <article className="solution-band" key={item.title}>
-                  <div className="solution-band__text">
-                    <h3 className="solution-band__title">{item.title}</h3>
-                    <p className="solution-band__blurb">{item.blurb}</p>
-                  </div>
-                  <PhotoFigure
-                    photo={photoFor(MOBILE_HEALTHCARE_PHOTOS, i)}
-                    aspect="16 / 10"
-                    className="solution-band__figure"
-                  />
-                </article>
-              ))}
-            </div>
+            <SolutionGrid items={MOBILE_HEALTHCARE_ITEMS} />
           </div>
         </section>
 

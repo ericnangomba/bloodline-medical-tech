@@ -19,12 +19,7 @@ export function UtilityBar(): ReactElement {
             {CONTACT.email}
           </a>
         </div>
-        <div className="utility-bar__group utility-bar__group--right">
-          <span className="utility-bar__address">{CONTACT.address}</span>
-          <a href={CONTACT.websiteHref} className="contact-link" target="_blank" rel="noopener noreferrer">
-            {CONTACT.website}
-          </a>
-        </div>
+        <div className="utility-bar__group utility-bar__group--right"><span className="utility-bar__address">{CONTACT.address}</span><span className="utility-bar__preview">Website preview</span></div>
       </div>
     </div>
   )

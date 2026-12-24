@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { INNOVATION, PHOTO_CREDITS, PHOTOS } from '../data/content'
+import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
 
 /**
@@ -15,12 +16,13 @@ export function Innovation(): ReactElement {
           <div className="innovation__eyebrow">
             <h2 className="innovation__title" id="innovation-title">{INNOVATION.title}</h2>
           </div>
-          <p className="innovation__statement">{INNOVATION.statement}</p>
+          <div><p className="innovation__statement">{INNOVATION.statement}</p><CommandButton href="/innovation.html">Explore innovation</CommandButton></div>
         </div>
 
-        <PhotoFigure photo={PHOTOS.emergencyResponse} aspect="21 / 9" className="innovation__wide" />
+        <PhotoFigure photo={PHOTOS.medicalDrone} aspect="21 / 9" className="innovation__wide" />
 
-        <div className="credits">
+        <details className="credits">
+          <summary>Photography and image credits</summary>
           <p className="credits__note">{INNOVATION.note}</p>
           <ul className="credits__list">
             {PHOTO_CREDITS.map((photo) => (
@@ -32,7 +34,7 @@ export function Innovation(): ReactElement {
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       </div>
     </section>
   )

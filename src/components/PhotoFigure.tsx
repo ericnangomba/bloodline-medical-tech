@@ -7,6 +7,9 @@ interface PhotoFigureProps {
   eager?: boolean
   aspect?: string
   showCredit?: boolean
+  subject?: string
+  position?: string
+  fit?: 'contain' | 'cover'
 }
 
 /** Genuine documentary photograph with exact source attribution and licence. */
@@ -16,6 +19,9 @@ export function PhotoFigure({
   eager = false,
   aspect = '16 / 10',
   showCredit = true,
+  subject,
+  position,
+  fit = 'cover',
 }: PhotoFigureProps): ReactElement {
   return (
     <figure className={['photo-figure', className].filter(Boolean).join(' ')}>
@@ -28,11 +34,12 @@ export function PhotoFigure({
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : 'auto'}
           decoding="async"
+          style={{ objectPosition: position, objectFit: fit }}
         />
       </span>
       {showCredit ? (
         <figcaption className="photo-figure__credit">
-          <span>{photo.subject}</span>
+          <span>{subject ?? photo.subject}</span>
           <a href={photo.creditUrl} target="_blank" rel="noopener noreferrer">
             {photo.credit} · {photo.licence}
           </a>

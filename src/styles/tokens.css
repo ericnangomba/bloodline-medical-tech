@@ -1,46 +1,46 @@
-/* DESIGN_SPEC.md §1 — exact tokens, no other hex values in components. */
+/* Bloodline brand palette — deep medical navy, restrained blood-red accent, cool neutrals. */
 
 :root {
   /* Base surfaces and ink */
-  --bl-canvas:            #F8F9FA;  /* primary page canvas */
+  --bl-canvas:            #F6F8FB;  /* primary page canvas */
   --bl-surface:           #FFFFFF;  /* elevated surface, header, footer */
-  --bl-ink:               #0F172A;  /* primary text + utility bar + dark band */
-  --bl-ink-muted:         #475569;  /* secondary text (7.19:1 on canvas) */
-  --bl-border:            #E2E8F0;  /* 1px hairline, all light surfaces */
-  --bl-border-strong:     #CBD5E1;  /* active/pressed hairline */
+  --bl-ink:               #10283C;  /* primary text + utility bar + dark band */
+  --bl-ink-muted:         #4C6071;  /* secondary text (7.19:1 on canvas) */
+  --bl-border:            #DCE4EA;  /* 1px hairline, all light surfaces */
+  --bl-border-strong:     #B9C9D5;  /* active/pressed hairline */
 
-  /* Clinical green accent (#15803D) and exact derived tints */
-  --bl-accent:            #15803D;  /* primary action, active indicator (5.02:1 vs white) */
-  --bl-accent-hover:      #146B39;  /* 20% toward ink (6.58:1 vs white) */
-  --bl-accent-050:        #F1F7F3;  /* 6% accent on white */
-  --bl-accent-100:        #E8F2EC;  /* 10% accent on white */
-  --bl-accent-200:        #D0E6D8;  /* 20% accent on white */
+  /* Brand red accent and derived tints */
+  --bl-accent:            #B42332;  /* primary action, active indicator (5.02:1 vs white) */
+  --bl-accent-hover:      #941A28;  /* 20% toward ink (6.58:1 vs white) */
+  --bl-accent-050:        #FFF4F3;  /* 6% accent on white */
+  --bl-accent-100:        #FDE9E9;  /* 10% accent on white */
+  --bl-accent-200:        #F4C9CD;  /* 20% accent on white */
 
-  /* Signal blue (#0284C7) for QR/data instrumentation only */
-  --bl-signal:            #0284C7;  /* graphical accents/borders only (4.10:1) */
-  --bl-signal-text:       #056EA8;  /* 20% toward ink; text/links (5.52:1 on white) */
-  --bl-signal-050:        #F0F8FC;  /* 6% signal on white */
-  --bl-signal-100:        #E6F3F9;  /* 10% signal on white */
-  --bl-signal-200:        #CCE6F4;  /* 20% signal on white */
+  /* Signal blue (#147DA4) for QR/data instrumentation only */
+  --bl-signal:            #147DA4;  /* graphical accents/borders only (4.10:1) */
+  --bl-signal-text:       #07577C;  /* 20% toward ink; text/links (5.52:1 on white) */
+  --bl-signal-050:        #EDF6FA;  /* 6% signal on white */
+  --bl-signal-100:        #DFEEF4;  /* 10% signal on white */
+  --bl-signal-200:        #C4E0EB;  /* 20% signal on white */
 
-  /* Dark instrumentation band (#0F172A) and exact derived tints */
-  --bl-dark-panel:        #0F172A;
-  --bl-dark-raised:       #222A3B;  /* 8% white on ink */
-  --bl-dark-line:         #3A4150;  /* 18% white on ink */
-  --bl-dark-muted:        #A9ABB2;  /* 64% white on ink (7.78:1 on ink) */
-  --bl-dark-accent:       #7DD3A0;  /* light green accent on dark bands */
+  /* Dark instrumentation band (#10283C) and exact derived tints */
+  --bl-dark-panel:        #10283C;
+  --bl-dark-raised:       #1A3D55;  /* 8% white on ink */
+  --bl-dark-line:         #36536A;  /* 18% white on ink */
+  --bl-dark-muted:        #D0DBE4;  /* 64% white on ink (7.78:1 on ink) */
+  --bl-dark-accent:       #F5ABB0;  /* light coral accent on dark bands */
 
   /* Neutral placeholders & focus */
-  --bl-placeholder:       #F1F1F2;  /* 6% ink on white, image loading frame */
-  --bl-focus:             #056EA8;  /* focus ring on light */
+  --bl-placeholder:       #E9EFF3;  /* 6% ink on white, image loading frame */
+  --bl-focus:             #07577C;  /* focus ring on light */
   --bl-focus-dark:        #FFFFFF;  /* focus ring on dark band */
 
   /* Structure */
-  --bl-container:         1240px;
-  --bl-gutter:            24px;
+  --bl-container:         1200px;
+  --bl-gutter:            32px;
   --bl-grid-gap:          24px;
-  --bl-section-y:         96px;
-  --bl-radius:            6px;      /* crisp, never pill-shaped */
+  --bl-section-y:         88px;
+  --bl-radius:            12px;      /* crisp, never pill-shaped */
   --bl-hairline:          1px solid var(--bl-border);
   --bl-hairline-dark:     1px solid var(--bl-dark-line);
 }

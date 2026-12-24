@@ -1,36 +1,32 @@
 import type { ReactElement } from 'react'
-import { EMERGENCY_STEPS, MISSION, PHOTOS } from '../data/content'
+import { MISSION, PHOTOS } from '../data/content'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
+import { QrProfileGlyph, ProfessionalGlyph, EmergencyGlyph } from '../components/icons'
 
-/**
- * Mission / Emergency access chain — editorial split with exact verified copy,
- * three sequential access steps and a genuine emergency-response photograph.
- */
+const steps = [
+  { Icon: QrProfileGlyph, title: 'Patient / QR profile', copy: 'A digital medical profile with essential information.' },
+  { Icon: ProfessionalGlyph, title: 'Healthcare professional / instant access', copy: 'A QR-enabled pathway to important details.' },
+  { Icon: EmergencyGlyph, title: 'Critical information / during emergencies', copy: 'Supporting informed decisions when time matters.' },
+]
 export function Mission(): ReactElement {
-  return (
-    <section className="mission" id="mobile-healthcare" aria-labelledby="mission-title">
-      <div className="container">
-        <div className="mission__grid">
-          <div className="mission__copy">
-            <h2 className="mission__title" id="mission-title">{MISSION.title}</h2>
-            <p className="mission__paragraph">{MISSION.paragraph}</p>
-            <CommandButton href={MISSION.ctaHref}>{MISSION.ctaLabel}</CommandButton>
-          </div>
-
-          <div className="mission__chain">
-            <p className="mission__chain-label">ACCESS CHAIN · EMERGENCY CARE</p>
-            <ol className="chain">
-              {EMERGENCY_STEPS.map((step) => (
-                <li className="chain__step" key={step.title}>
-                  <span className="chain__title">{step.title}</span>
-                </li>
-              ))}
-            </ol>
-            <PhotoFigure photo={PHOTOS.emergencyResponse} aspect="16 / 9" className="mission__photo" />
-          </div>
+  return <section className="mission" id="mission" aria-labelledby="mission-title">
+    <div className="container">
+      <div className="mission__grid" id="mobile-healthcare">
+        <PhotoFigure photo={PHOTOS.patientCareSA} aspect="4 / 3" className="mission__photo" />
+        <div className="mission__copy">
+          <p className="eyebrow">Our mission</p>
+          <h2 id="mission-title">{MISSION.title}</h2>
+          <p>{MISSION.paragraph}</p>
+          <CommandButton href={MISSION.ctaHref} variant="secondary">Learn about our solutions</CommandButton>
         </div>
       </div>
-    </section>
-  )
+      <div className="mission__chain">
+        <h3>Connecting care through technology</h3>
+        <ol className="chain">
+          {steps.map(({Icon, title, copy}) => <li className="chain__step" key={title}><Icon /><div><strong>{title}</strong><p>{copy}</p></div></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
 }
