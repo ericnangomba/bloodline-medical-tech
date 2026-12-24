@@ -1,7 +1,7 @@
 /**
  * Bloodline Medical Tech — verified content module.
  * Every string traces to DESIGN_SPEC.md §3/§5 or to the supplied brief.
- * Photographs are genuine, licensable Wikimedia Commons images tied to their
+ * Photographs are genuine, licensed reference images tied to their
  * subject; the original site's generated images are excluded entirely.
  */
 
@@ -39,18 +39,18 @@ export const LEGAL = {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'home', label: 'Home', href: '/', note: 'Home page' },
-  { id: 'solutions', label: 'Solutions', href: '/solutions.html', note: 'Solutions page' },
-  { id: 'innovation', label: 'Innovation', href: '/innovation.html', note: 'Innovation page' },
+  { id: 'solutions', label: 'Solutions', href: '/?page=solutions', note: 'Solutions page' },
+  { id: 'innovation', label: 'Innovation', href: '/?page=innovation', note: 'Innovation page' },
   {
     id: 'mobile-healthcare',
     label: 'Mobile Healthcare',
-    href: '/mobile-healthcare.html',
+    href: '/?page=mobile-healthcare',
     note: 'Mobile Healthcare page',
   },
   {
     id: 'our-story',
     label: 'Our Story',
-    href: '/our-story.html',
+    href: '/?page=our-story',
     note: 'Our Story page',
   },
   {
@@ -180,7 +180,7 @@ export const INNOVATION = {
   title: 'Innovation for better care',
   statement:
     'Bloodline Medical Tech is developing secure digital healthcare solutions that provide instant access to critical medical information during emergencies. Our technologies are designed to improve patient safety, support healthcare professionals, and enhance healthcare delivery across South Africa and beyond.',
-  note: 'Photographs are genuine, licensable documentary images chosen for their direct subject tie to each published concept. No generated or stock imagery is used.',
+  note: 'Photographs are licensed reference imagery chosen for their direct subject tie to each concept. They do not depict Bloodline products or staff unless expressly identified.',
 } as const
 
 export const INNOVATION_HERO = {
@@ -242,7 +242,7 @@ export const MOBILE_HEALTHCARE_HERO = {
   paragraph:
     'Bloodline Medical Tech provides secure mobile access to critical patient information through innovative digital healthcare solutions. Our platform enables healthcare professionals and emergency responders to access essential medical details quickly and securely, helping improve patient safety and emergency care outcomes.',
   ctaLabel: 'View Medical Profile System',
-  ctaHref: '/solutions.html',
+  ctaHref: '/?page=solutions',
 } as const
 
 export const MOBILE_HEALTHCARE_SECTION = {
@@ -361,38 +361,38 @@ export const PHOTOS = {
     licence: 'CC BY-SA 2.0',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:ER24_Toyota_Quantum_private_ambulance_(16407243221).jpg',
   },
-  medicalAlertBracelet: {
+  smartHealthWristband: {
     id: 'P4',
-    src: '/photos/medical-alert-bracelet.jpg',
-    width: 1200,
-    height: 1120,
-    alt: 'Engraved medical alert bracelet listing medical conditions and allergies',
-    subject: 'Wearable medical identification',
-    credit: 'RexxS',
-    licence: 'CC BY-SA 4.0',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Medical_alert_bracelet_4.jpg',
+    src: '/photos/smart-health-wristband.jpg',
+    width: 1280,
+    height: 894,
+    alt: 'A modern electronic health-monitoring wristband worn on the wrist',
+    subject: 'Smart health wristband · reference photograph',
+    credit: 'Peterhcharlton (resized)',
+    licence: 'CC BY 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Max_Health_Band.jpg',
   },
   medicalDrone: {
     id: 'P5',
-    src: '/photos/package-copter.jpg',
-    width: 1091,
-    height: 690,
-    alt: 'DHL Microdrones parcel delivery copter, shown as a logistics technology reference',
-    subject: 'Drone delivery technology · reference',
-    credit: 'Frankhöffner',
-    licence: 'CC BY-SA 3.0',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Package_copter_microdrones_dhl.jpg',
-  },
-  phoneConsultation: {
-    id: 'P6',
-    src: '/photos/phone-consultation.jpg',
+    src: '/photos/medical-delivery-drone.jpg',
     width: 1280,
-    height: 854,
-    alt: 'Doctor conducting a remote consultation by phone',
-    subject: 'Remote consultation / telemedicine',
-    credit: 'Mona Hassan Abo-Abda',
+    height: 1024,
+    alt: 'A Zipline medical logistics aircraft releasing a delivery package by parachute in Muhanga, Rwanda',
+    subject: 'Medical logistics drone · Rwanda reference',
+    credit: 'Roksenhorn (resized)',
     licence: 'CC BY-SA 4.0',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:Covid_19_Doctor_Phone_Consultation.jpg',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Zipline-Muhanga-Robin-Dropping-Package.jpg',
+  },
+  pharmacistPhone: {
+    id: 'P6',
+    src: '/photos/pharmacist-phone.jpg',
+    width: 1280,
+    height: 853,
+    alt: 'A pharmacist in a white coat taking a phone call at a pharmacy counter, with medicine shelves and a colleague',
+    subject: 'Pharmacy phone consultation · illustrative photograph',
+    credit: 'cottonbro studio',
+    licence: 'Pexels License',
+    creditUrl: 'https://www.pexels.com/photo/man-and-woman-working-together-in-a-pharmacy-8657290/',
   },
   emergencyDepartment: {
     id: 'P7',
@@ -444,8 +444,8 @@ export const PHOTO_CREDITS: readonly GenuinePhoto[] = [
   PHOTOS.heroParamedics,
   PHOTOS.patientCareSA,
   PHOTOS.emergencyResponse,
-  PHOTOS.medicalAlertBracelet,
-  PHOTOS.phoneConsultation,
+  PHOTOS.smartHealthWristband,
+  PHOTOS.pharmacistPhone,
   PHOTOS.emergencyDepartment,
   PHOTOS.medicalDrone,
   PHOTOS.vitalSignsMonitor,

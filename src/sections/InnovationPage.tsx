@@ -38,6 +38,7 @@ export function InnovationPage(): ReactElement {
             <PhotoFigure
               photo={PHOTOS.medicalDrone}
               aspect="4 / 3"
+              position="center 60%"
               eager
               className="solutions-hero__figure"
             />
@@ -86,7 +87,7 @@ export function InnovationPage(): ReactElement {
             <details className="credits">
           <summary>Photography and image credits</summary>
               <p className="credits__note">
-                Genuine documentary photographs with photographer and licence attribution.
+                Licensed reference photographs with photographer and licence attribution.
               </p>
               <ul className="credits__list">
                 {PHOTO_CREDITS.map((photo) => (

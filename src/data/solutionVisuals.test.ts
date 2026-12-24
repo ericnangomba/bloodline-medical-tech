@@ -24,9 +24,10 @@ test('clinical monitoring, ambulance, blood transport and telemedicine match the
     ['Patient Safety Monitoring', 'vital-signs-monitor.jpg'],
     ['Patient Safety Features', 'vital-signs-monitor.jpg'],
     ['Emergency Blood Delivery Systems', 'blood-transport.jpg'],
-    ['Telemedicine Services', 'phone-consultation.jpg'],
+    ['Medical Drone Technology', 'medical-delivery-drone.jpg'],
+    ['Telemedicine Services', 'pharmacist-phone.jpg'],
     ['Mobile Emergency Unit', 'sa-er24-ambulance.jpg'],
-    ['Smart Emergency Bracelet', 'medical-alert-bracelet.jpg'],
+    ['Smart Emergency Bracelet', 'smart-health-wristband.jpg'],
   ]) {
     const result = solutionVisual(name)
     assert.ok(result.kind === 'photo')

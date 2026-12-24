@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState, type ReactElement, type ReactNode } from 'react'
 import { type NavItemId } from '../data/content'
-import { UtilityBar } from './UtilityBar'
 import { StickyHeader } from './StickyHeader'
 import { MobileDrawer } from './MobileDrawer'
 
@@ -16,7 +15,6 @@ export function PageShell({ currentPage, children }: { currentPage: NavItemId; c
   }, [])
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <UtilityBar />
     <StickyHeader currentPage={currentPage} menuOpen={menuOpen} onMenuOpen={onMenuOpen} />
     <MobileDrawer currentPage={currentPage} open={menuOpen} onClose={onDrawerClose} />
     {children}

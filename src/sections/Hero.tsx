@@ -12,7 +12,7 @@ export function Hero(): ReactElement {
         <h1 id="hero-title">Healthcare information <span>when it matters most.</span></h1>
         <p className="hero__paragraph">{HERO.paragraph}</p>
         <div className="hero__actions">
-          <CommandButton href="/solutions.html">Explore solutions</CommandButton>
+          <CommandButton href="/?page=solutions">Explore solutions</CommandButton>
           <CommandButton href="#contact" variant="secondary">Request a demo</CommandButton>
         </div>
         <a className="text-link" href={HERO.ctaHref}>Discover our mission <span aria-hidden="true">↓</span></a>

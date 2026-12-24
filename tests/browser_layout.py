@@ -15,7 +15,7 @@ class Handler(SimpleHTTPRequestHandler):
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(ROOT/'dist')))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
-routes = ['/', '/solutions.html', '/innovation.html', '/mobile-healthcare.html', '/our-story.html']
+routes = ['/', '/?page=solutions', '/?page=innovation', '/?page=mobile-healthcare', '/?page=our-story']
 widths = [320, 360, 390, 560, 768, 1059, 1060, 1440, 1920]
 report = Path(os.environ.get('SCREENSHOT_DIR', '/tmp/bloodline-review'))
 report.mkdir(parents=True, exist_ok=True)
@@ -68,13 +68,13 @@ with sync_playwright() as p:
                 page.get_by_role('link',name='Discover our mission').click()
                 assert page.evaluate("document.querySelector('#mission').getBoundingClientRect().top") >= page.locator('.site-header').bounding_box()['height']-2
                 page.evaluate('window.scrollTo(0,0)')
-            if route=='/solutions.html':
+            if route=='/?page=solutions':
                 first=page.locator('.faq__item').first
                 first.locator('summary').click(); assert first.get_attribute('open') is not None
                 first.locator('summary').click(); assert first.get_attribute('open') is None
                 page.evaluate('window.scrollTo(0,0)')
             if width in (390,1440):
-                label='home' if route=='/' else route[1:-5]
+                label='home' if route=='/' else route.split('=')[1]
                 page.screenshot(path=str(report/f'{label}-{width}.png'), full_page=True)
             if width==390 and route=='/':
                 page.get_by_role('button',name='Open menu').click()
@@ -87,9 +87,33 @@ with sync_playwright() as p:
                 toggle=page.get_by_role('button',name='Open menu')
                 toggle.click()
                 page.get_by_role('navigation',name='Mobile').get_by_role('link',name='Solutions',exact=True).click()
-                expect(page).to_have_url(base+'/solutions.html')
+                expect(page).to_have_url(base+'/?page=solutions')
+                expect(page.get_by_role('heading',level=1)).to_contain_text('Fast access.')
             page.close()
         print(f'{width}px: 5 routes passed')
+    for width in (390,1440):
+        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page.goto(base+'/')
+        page.evaluate("window.__bloodlineNavigationMarker='same-document'")
+        for label,slug,heading in [
+            ('Solutions','solutions','Fast access.'),
+            ('Innovation','innovation','Innovating the Future'),
+            ('Mobile Healthcare','mobile-healthcare','Mobile Healthcare Without Boundaries'),
+            ('Our Story','our-story','Our Story'),
+            ('Home','home','Healthcare information'),
+        ]:
+            if width<1060:
+                page.get_by_role('button',name='Open menu').click()
+                nav=page.get_by_role('navigation',name='Mobile')
+            else: nav=page.get_by_role('navigation',name='Primary')
+            nav.get_by_role('link',name=label,exact=True).click()
+            expect(page.get_by_role('heading',level=1)).to_contain_text(heading)
+            assert page.evaluate("window.__bloodlineNavigationMarker")=='same-document'
+            expect(page).to_have_url(base+('/' if slug=='home' else '/?page='+slug))
+        for legacy in ('solutions','innovation','mobile-healthcare','our-story'):
+            page.goto(base+'/'+legacy+'.html')
+            assert page.get_by_role('heading',level=1).is_visible()
+        page.close()
     browser.close()
 assert not errors, errors
 print(f'{len(widths)*len(routes)} production route/viewport checks completed; images, navigation, CTA, FAQ and sticky header verified.')

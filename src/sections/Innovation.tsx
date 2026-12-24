@@ -16,10 +16,10 @@ export function Innovation(): ReactElement {
           <div className="innovation__eyebrow">
             <h2 className="innovation__title" id="innovation-title">{INNOVATION.title}</h2>
           </div>
-          <div><p className="innovation__statement">{INNOVATION.statement}</p><CommandButton href="/innovation.html">Explore innovation</CommandButton></div>
+          <div><p className="innovation__statement">{INNOVATION.statement}</p><CommandButton href="/?page=innovation">Explore innovation</CommandButton></div>
         </div>
 
-        <PhotoFigure photo={PHOTOS.medicalDrone} aspect="21 / 9" className="innovation__wide" />
+        <PhotoFigure photo={PHOTOS.medicalDrone} aspect="16 / 9" position="center 60%" className="innovation__wide" />
 
         <details className="credits">
           <summary>Photography and image credits</summary>

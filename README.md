@@ -33,17 +33,22 @@ python tests/browser_layout.py
 
 ## Visual system
 
-Bloodline's original logo, medical navy, brand red, white, and cool-neutral
-surfaces. Self-hosted Outfit and Plus Jakarta Sans typography; responsive
+Bloodline's original logo, deep medical navy, clinical blue accents, and cool light text throughout.
+The top contact strip is omitted, while verified details remain in the footer. Self-hosted Outfit and Plus Jakarta Sans typography; responsive
 three/two/one-column solution cards; consistent sticky navigation, page
 headers, contact footer, focus states and reduced-motion behavior.
 
-All solution visual mappings are explicit by title. Genuine documentary
-photographs from Wikimedia Commons include subject, photographer, licence,
+All solution visual mappings are explicit by title. Licensed reference
+photographs from Wikimedia Commons and Pexels include subject, photographer, licence,
 and source links in the inline captions and disclosure on Innovation.
 Digital product concepts (QR, mobile app, AI) use code-native explanatory
 illustrations, not photos presented as actual products or operational screens.
 No generated product photos, patient records, or working QR codes.
+
+Navigation uses same-document page switching with root query URLs such as
+`/?page=solutions`, so static hosts and embedded review wrappers do not need
+to serve separate HTML routes on menu clicks. Legacy `.html` and normalized
+extensionless paths are still accepted.
 
 ### New documentary assets
 
@@ -53,3 +58,13 @@ No generated product photos, patient records, or working QR codes.
 - [Blood transportation box](https://commons.wikimedia.org/wiki/File:Blood_transportation_box.jpg):
   고려, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Resized for web; reference equipment, not Bloodline's own deployment.
+
+- [Max Health Band](https://commons.wikimedia.org/wiki/File:Max_Health_Band.jpg):
+  Peterhcharlton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Resized; real smart health wristband, an illustrative wearable reference, not a Bloodline device.
+- [Zipline-Muhanga-Robin-Dropping-Package](https://commons.wikimedia.org/wiki/File:Zipline-Muhanga-Robin-Dropping-Package.jpg):
+  Roksenhorn, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  Resized; medical logistics drone reference in Rwanda, not a Bloodline-operated aircraft.
+- [Pharmacist on the phone with colleague in a pharmacy](https://www.pexels.com/photo/man-and-woman-working-together-in-a-pharmacy-8657290/):
+  cottonbro studio, [Pexels License](https://www.pexels.com/license/).
+  Illustrative photography, not Bloodline staff.
