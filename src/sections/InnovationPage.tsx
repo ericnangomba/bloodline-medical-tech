@@ -5,7 +5,6 @@ import {
   INNOVATION_CLOSING,
   INNOVATION_HERO,
   INNOVATION_ROADMAP,
-  INNOVATION_ROADMAP_PHOTOS,
   INNOVATION_ROADMAP_SECTION,
   PHOTO_CREDITS,
   PHOTOS,
@@ -13,7 +12,7 @@ import {
 import { PageShell } from '../components/PageShell'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
-import { photoFor } from '../data/photoFor'
+import { SolutionGrid } from '../components/SolutionGrid'
 import { ContactFooter } from './ContactFooter'
 
 /**
@@ -29,6 +28,7 @@ export function InnovationPage(): ReactElement {
         <section className="solutions-hero" id="top" aria-labelledby="innovation-hero-title">
           <div className="container solutions-hero__grid">
             <div className="solutions-hero__copy">
+              <p className="solutions-hero__eyebrow">Innovation &amp; future technology</p>
               <h1 className="solutions-hero__title" id="innovation-hero-title">
                 {INNOVATION_HERO.title}
               </h1>
@@ -36,8 +36,9 @@ export function InnovationPage(): ReactElement {
               <CommandButton href={INNOVATION_HERO.ctaHref}>{INNOVATION_HERO.ctaLabel}</CommandButton>
             </div>
             <PhotoFigure
-              photo={PHOTOS.heroParamedics}
-              aspect="4 / 5"
+              photo={PHOTOS.medicalDrone}
+              aspect="4 / 3"
+              position="center 60%"
               eager
               className="solutions-hero__figure"
             />
@@ -52,21 +53,7 @@ export function InnovationPage(): ReactElement {
               </h2>
             </div>
 
-            <div className="solution-bands">
-              {INNOVATION_ROADMAP.map((item, i) => (
-                <article className="solution-band" key={item.title}>
-                  <div className="solution-band__text">
-                    <h3 className="solution-band__title">{item.title}</h3>
-                    <p className="solution-band__blurb">{item.blurb}</p>
-                  </div>
-                  <PhotoFigure
-                    photo={photoFor(INNOVATION_ROADMAP_PHOTOS, i)}
-                    aspect="16 / 10"
-                    className="solution-band__figure"
-                  />
-                </article>
-              ))}
-            </div>
+            <SolutionGrid items={INNOVATION_ROADMAP} roadmap />
           </div>
         </section>
 
@@ -95,11 +82,12 @@ export function InnovationPage(): ReactElement {
               <p className="innovation__statement">{INNOVATION_CLOSING.paragraph}</p>
             </div>
 
-            <PhotoFigure photo={PHOTOS.emergencyResponse} aspect="21 / 9" className="innovation__wide" />
+            <PhotoFigure photo={PHOTOS.vitalSignsMonitor} aspect="21 / 9" className="innovation__wide" />
 
-            <div className="credits">
+            <details className="credits">
+          <summary>Photography and image credits</summary>
               <p className="credits__note">
-                Genuine documentary photographs with photographer and licence attribution.
+                Licensed reference photographs with photographer and licence attribution.
               </p>
               <ul className="credits__list">
                 {PHOTO_CREDITS.map((photo) => (
@@ -111,7 +99,7 @@ export function InnovationPage(): ReactElement {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           </div>
         </section>
       </main>

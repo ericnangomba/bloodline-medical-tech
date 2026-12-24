@@ -6,12 +6,11 @@ import {
   SOLUTIONS_FAQS,
   SOLUTIONS_HERO,
   SOLUTIONS_SECTION,
-  SOLUTION_PHOTOS,
 } from '../data/content'
 import { PageShell } from '../components/PageShell'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
-import { photoFor } from '../data/photoFor'
+import { SolutionGrid } from '../components/SolutionGrid'
 import { ContactFooter } from './ContactFooter'
 
 /**
@@ -34,8 +33,8 @@ export function SolutionsPage(): ReactElement {
               <CommandButton href={SOLUTIONS_HERO.ctaHref}>{SOLUTIONS_HERO.ctaLabel}</CommandButton>
             </div>
             <PhotoFigure
-              photo={PHOTOS.heroParamedics}
-              aspect="4 / 5"
+              photo={PHOTOS.vitalSignsMonitor}
+              aspect="4 / 3"
               eager
               className="solutions-hero__figure"
             />
@@ -51,21 +50,7 @@ export function SolutionsPage(): ReactElement {
               <p className="solutions__caption">{SOLUTIONS_SECTION.caption}</p>
             </div>
 
-            <div className="solution-bands">
-              {SOLUTIONS.map((solution, i) => (
-                <article className="solution-band" key={solution.title}>
-                  <div className="solution-band__text">
-                    <h3 className="solution-band__title">{solution.title}</h3>
-                    <p className="solution-band__blurb">{solution.blurb}</p>
-                  </div>
-                  <PhotoFigure
-                    photo={photoFor(SOLUTION_PHOTOS, i)}
-                    aspect="16 / 10"
-                    className="solution-band__figure"
-                  />
-                </article>
-              ))}
-            </div>
+            <SolutionGrid items={SOLUTIONS} />
           </div>
         </section>
 

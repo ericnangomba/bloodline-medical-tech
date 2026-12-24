@@ -25,6 +25,7 @@ export function CommandButton({
   return (
     <a className={classes} href={href}>
       {children}
+      <svg className="btn__arrow" viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5"/></svg>
     </a>
   )
 }

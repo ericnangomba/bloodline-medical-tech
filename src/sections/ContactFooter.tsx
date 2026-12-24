@@ -24,23 +24,23 @@ export function ContactFooter(): ReactElement {
             <a className="contact-link" href={CONTACT.websiteHref} target="_blank" rel="noopener noreferrer">
               {CONTACT.website}
             </a>
-            <p className="t-small">{CONTACT_SECTION.previewLabel}</p>
+            <p className="t-small">Connecting patients, providers and critical medical information.</p>
           </div>
 
           <div className="contact__col contact__col--2">
             <h3 className="contact__label">Contact</h3>
             <p className="contact__text">
-              <PinGlyph aria-hidden="true" style={{ display: 'inline-block', marginRight: 8 }} />
+              <PinGlyph aria-hidden="true"  />
               {CONTACT.address}
             </p>
             <p className="contact__text">
-              <PhoneGlyph aria-hidden="true" style={{ display: 'inline-block', marginRight: 8 }} />
+              <PhoneGlyph aria-hidden="true"  />
               <a className="contact-link" href={CONTACT.phoneHref}>
                 {CONTACT.phoneDisplay}
               </a>
             </p>
             <p className="contact__text">
-              <MailGlyph aria-hidden="true" style={{ display: 'inline-block', marginRight: 8 }} />
+              <MailGlyph aria-hidden="true"  />
               <a className="contact-link" href={CONTACT.emailHref}>
                 {CONTACT.email}
               </a>

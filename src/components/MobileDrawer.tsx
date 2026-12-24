@@ -66,7 +66,7 @@ export function MobileDrawer({ currentPage, open, onClose }: MobileDrawerProps):
         className="drawer-backdrop"
         aria-label="Close menu"
         onClick={onClose}
-        tabIndex={open ? 0 : -1}
+        tabIndex={-1}
         hidden={!open}
       />
       <div
@@ -96,7 +96,7 @@ export function MobileDrawer({ currentPage, open, onClose }: MobileDrawerProps):
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
-                  className="mobile-drawer__item"
+                  className={item.id === 'request-demo' ? 'mobile-drawer__item mobile-drawer__item--cta' : 'mobile-drawer__item'}
                   href={item.href}
                   onClick={onClose}
                   aria-current={item.id === currentPage ? 'page' : undefined}

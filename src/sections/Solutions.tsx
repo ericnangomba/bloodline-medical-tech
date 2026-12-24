@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react'
-import { SOLUTIONS, SOLUTIONS_SECTION, SOLUTION_PHOTOS } from '../data/content'
-import { PhotoFigure } from '../components/PhotoFigure'
-import { photoFor } from '../data/photoFor'
+import { SOLUTIONS, SOLUTIONS_SECTION } from '../data/content'
+import { SolutionGrid } from '../components/SolutionGrid'
 
 /**
  * Six alternating editorial bands — exact published solution copy, each paired
@@ -13,25 +12,11 @@ export function Solutions(): ReactElement {
     <section className="solutions" id="solutions" aria-labelledby="solutions-title">
       <div className="container">
         <div className="solutions__head">
-          <h2 className="solutions__title" id="solutions-title">{SOLUTIONS_SECTION.title}</h2>
+          <div><p className="eyebrow">The technology</p><h2 className="solutions__title" id="solutions-title">{SOLUTIONS_SECTION.title}</h2></div>
           <p className="solutions__caption">{SOLUTIONS_SECTION.caption}</p>
         </div>
 
-        <div className="solution-bands">
-          {SOLUTIONS.map((solution, i) => (
-            <article className="solution-band" key={solution.title}>
-              <div className="solution-band__text">
-                <h3 className="solution-band__title">{solution.title}</h3>
-                <p className="solution-band__blurb">{solution.blurb}</p>
-              </div>
-              <PhotoFigure
-                photo={photoFor(SOLUTION_PHOTOS, i)}
-                aspect="16 / 10"
-                className="solution-band__figure"
-              />
-            </article>
-          ))}
-        </div>
+        <SolutionGrid items={SOLUTIONS} />
       </div>
     </section>
   )

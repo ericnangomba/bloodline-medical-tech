@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { CONTACT, CONTACT_INTRO, OUR_JOURNEY, OUR_STORY_HERO, PHOTOS } from '../data/content'
+import { CONTACT, CONTACT_INTRO, OUR_JOURNEY, OUR_STORY_HERO, PHOTOS, WHY_BLOODLINE } from '../data/content'
 import { PageShell } from '../components/PageShell'
 import { PhotoFigure } from '../components/PhotoFigure'
 import { ContactFooter } from './ContactFooter'
@@ -28,7 +28,7 @@ export function OurStoryPage(): ReactElement {
             </div>
             <PhotoFigure
               photo={PHOTOS.patientCareSA}
-              aspect="4 / 5"
+              aspect="4 / 3"
               eager
               className="solutions-hero__figure"
             />
@@ -47,6 +47,7 @@ export function OurStoryPage(): ReactElement {
                 <article className="solution-band" key={title}>
                   <div className="solution-band__text">
                     <h3 className="solution-band__title">{title}</h3>
+                    <p className="solution-band__blurb">{i === 0 ? OUR_STORY_HERO.paragraphs[1] : WHY_BLOODLINE.visionParagraph}</p>
                   </div>
                   <PhotoFigure
                     photo={i === 0 ? PHOTOS.heroParamedics : PHOTOS.emergencyDepartment}

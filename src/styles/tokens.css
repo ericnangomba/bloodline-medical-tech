@@ -1,46 +1,50 @@
-/* DESIGN_SPEC.md §1 — exact tokens, no other hex values in components. */
-
+/* Bloodline dark medical visual system. Deep navy throughout, brighter
+   clinical blue for navigation and actions, red retained in the original logo. */
 :root {
-  /* Base surfaces and ink */
-  --bl-canvas:            #F8F9FA;  /* primary page canvas */
-  --bl-surface:           #FFFFFF;  /* elevated surface, header, footer */
-  --bl-ink:               #0F172A;  /* primary text + utility bar + dark band */
-  --bl-ink-muted:         #475569;  /* secondary text (7.19:1 on canvas) */
-  --bl-border:            #E2E8F0;  /* 1px hairline, all light surfaces */
-  --bl-border-strong:     #CBD5E1;  /* active/pressed hairline */
+  color-scheme: dark;
+  --bl-canvas:            #10273E;
+  --bl-surface:           #0B1E32;
+  --bl-card:              #17334D;
+  --bl-ink:               #F3F8FD;
+  --bl-ink-muted:         #B8CADC;
+  --bl-border:            #2F4962;
+  --bl-border-strong:     #52728F;
 
-  /* Clinical green accent (#15803D) and exact derived tints */
-  --bl-accent:            #15803D;  /* primary action, active indicator (5.02:1 vs white) */
-  --bl-accent-hover:      #146B39;  /* 20% toward ink (6.58:1 vs white) */
-  --bl-accent-050:        #F1F7F3;  /* 6% accent on white */
-  --bl-accent-100:        #E8F2EC;  /* 10% accent on white */
-  --bl-accent-200:        #D0E6D8;  /* 20% accent on white */
+  --bl-accent:            #156FA8;
+  --bl-accent-hover:      #115B90;
+  --bl-accent-050:        #132F49;
+  --bl-accent-100:        #1D4161;
+  --bl-accent-200:        #355D7E;
 
-  /* Signal blue (#0284C7) for QR/data instrumentation only */
-  --bl-signal:            #0284C7;  /* graphical accents/borders only (4.10:1) */
-  --bl-signal-text:       #056EA8;  /* 20% toward ink; text/links (5.52:1 on white) */
-  --bl-signal-050:        #F0F8FC;  /* 6% signal on white */
-  --bl-signal-100:        #E6F3F9;  /* 10% signal on white */
-  --bl-signal-200:        #CCE6F4;  /* 20% signal on white */
+  --bl-signal:            #3FA7DD;
+  --bl-signal-text:       #9AD9FC;
+  --bl-signal-050:        #15324B;
+  --bl-signal-100:        #1B3B55;
+  --bl-signal-200:        #385D79;
 
-  /* Dark instrumentation band (#0F172A) and exact derived tints */
-  --bl-dark-panel:        #0F172A;
-  --bl-dark-raised:       #222A3B;  /* 8% white on ink */
-  --bl-dark-line:         #3A4150;  /* 18% white on ink */
-  --bl-dark-muted:        #A9ABB2;  /* 64% white on ink (7.78:1 on ink) */
-  --bl-dark-accent:       #7DD3A0;  /* light green accent on dark bands */
+  --bl-dark-panel:        #08182B;
+  --bl-dark-raised:       #163650;
+  --bl-dark-line:         #34536E;
+  --bl-dark-muted:        #C4D4E4;
+  --bl-dark-accent:       #9AD9FC;
 
-  /* Neutral placeholders & focus */
-  --bl-placeholder:       #F1F1F2;  /* 6% ink on white, image loading frame */
-  --bl-focus:             #056EA8;  /* focus ring on light */
-  --bl-focus-dark:        #FFFFFF;  /* focus ring on dark band */
+  --bl-placeholder:       #142C43;
+  --bl-focus:             #92D5FF;
+  --bl-focus-dark:        #FFFFFF;
+
+  /* Medical concept UI stays a readable independent visual artifact. */
+  --bl-demo-ink:          #142C43;
+  --bl-demo-muted:        #4C6071;
+  --bl-demo-line:         #DCE4EA;
+  --bl-demo-tint:         #EDF6FA;
+  --bl-demo-blue:         #07577C;
 
   /* Structure */
-  --bl-container:         1240px;
-  --bl-gutter:            24px;
+  --bl-container:         1200px;
+  --bl-gutter:            32px;
   --bl-grid-gap:          24px;
-  --bl-section-y:         96px;
-  --bl-radius:            6px;      /* crisp, never pill-shaped */
+  --bl-section-y:         88px;
+  --bl-radius:            12px;      /* crisp, never pill-shaped */
   --bl-hairline:          1px solid var(--bl-border);
   --bl-hairline-dark:     1px solid var(--bl-dark-line);
 }

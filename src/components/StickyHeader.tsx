@@ -36,14 +36,14 @@ export function StickyHeader({ currentPage, menuOpen, onMenuOpen }: StickyHeader
     <header className="site-header" ref={headerRef}>
       <div className="container site-header__inner">
         <a className="brand-link" href="/" aria-label="Bloodline Medical Tech — home">
-          <BrandLogo className="brand-logo" />
+          <BrandLogo className="brand-logo" /><span className="brand-wordmark" aria-hidden="true">Bloodline<span>MEDICAL TECH</span></span>
         </a>
         <nav className="primary-nav" aria-label="Primary">
           <ul className="primary-nav__list">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
-                  className="nav-link"
+                  className={item.id === 'request-demo' ? 'nav-link nav-link--cta' : 'nav-link'}
                   href={item.href}
                   aria-current={item.id === currentPage ? 'page' : undefined}
                 >
