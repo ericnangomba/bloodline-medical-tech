@@ -13,6 +13,7 @@ import '@fontsource/jetbrains-mono/latin-600.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/sections.css'
+import './styles/identity.css'
 import { App } from './App'
 
 const rootElement = document.getElementById('root')

@@ -65,6 +65,11 @@ with sync_playwright() as p:
                 expect(dialog).not_to_be_visible()
                 expect(toggle).to_be_focused()
             if route=='/':
+                for label, heading in [('Responder view','Critical information'), ('Care handover','Care handover'), ('Medical ID','Emergency medical ID')]:
+                    control=page.get_by_role('button',name=label)
+                    control.click()
+                    expect(control).to_have_attribute('aria-pressed','true')
+                    expect(page.locator('.identity-device').get_by_role('heading', name=heading)).to_be_visible()
                 page.get_by_role('link',name='Discover our mission').click()
                 assert page.evaluate("document.querySelector('#mission').getBoundingClientRect().top") >= page.locator('.site-header').bounding_box()['height']-2
                 page.evaluate('window.scrollTo(0,0)')
@@ -76,6 +81,9 @@ with sync_playwright() as p:
             if width in (390,1440):
                 label='home' if route=='/' else route.split('=')[1]
                 page.screenshot(path=str(report/f'{label}-{width}.png'), full_page=True)
+                page.goto(base+route)
+                page.evaluate('document.fonts.ready')
+                page.screenshot(path=str(report/f'{label}-{width}-viewport.png'))
             if width==390 and route=='/':
                 page.get_by_role('button',name='Open menu').click()
                 page.get_by_role('navigation',name='Mobile').get_by_role('link',name='Request Demo').click()

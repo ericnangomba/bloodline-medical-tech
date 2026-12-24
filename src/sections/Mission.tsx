@@ -13,9 +13,9 @@ export function Mission(): ReactElement {
   return <section className="mission" id="mission" aria-labelledby="mission-title">
     <div className="container">
       <div className="mission__grid" id="mobile-healthcare">
-        <PhotoFigure photo={PHOTOS.patientCareSA} aspect="4 / 3" className="mission__photo" />
+        <PhotoFigure photo={PHOTOS.heroParamedics} aspect="5 / 4" className="mission__photo" />
         <div className="mission__copy">
-          <p className="eyebrow">Our mission</p>
+          <p className="eyebrow">01 / The human need</p>
           <h2 id="mission-title">{MISSION.title}</h2>
           <p>{MISSION.paragraph}</p>
           <CommandButton href={MISSION.ctaHref} variant="secondary">Learn about our solutions</CommandButton>

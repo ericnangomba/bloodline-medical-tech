@@ -45,6 +45,12 @@ Digital product concepts (QR, mobile app, AI) use code-native explanatory
 illustrations, not photos presented as actual products or operational screens.
 No generated product photos, patient records, or working QR codes.
 
+Revision 3 puts the medical ID concept at the centre of the home page, using
+an original CSS-rendered card and phone with three selectable specimen views.
+The switcher is entirely local, never scans/collects data, and does not represent
+a functioning medical device or clinical workflow. The header and all other
+pages share the refined navy, glacier-blue and ruby visual system.
+
 Navigation uses same-document page switching with root query URLs such as
 `/?page=solutions`, so static hosts and embedded review wrappers do not need
 to serve separate HTML routes on menu clicks. Legacy `.html` and normalized
