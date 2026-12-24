@@ -1,0 +1,455 @@
+/**
+ * Bloodline Medical Tech — verified content module.
+ * Every string traces to DESIGN_SPEC.md §3/§5 or to the supplied brief.
+ * Photographs are genuine, licensable Wikimedia Commons images tied to their
+ * subject; the original site's generated images are excluded entirely.
+ */
+
+export type NavItemId = 'home' | 'solutions' | 'innovation' | 'mobile-healthcare' | 'our-story' | 'request-demo'
+
+export interface NavItem {
+  id: NavItemId
+  label: string
+  href: string
+  note: string
+}
+
+export const CONTACT = {
+  phoneDisplay: '0827142837',
+  phoneHref: 'tel:0827142837',
+  email: 'info@bloodlinemedicaltech.com',
+  emailHref: 'mailto:info@bloodlinemedicaltech.com',
+  address: '6059 Mzayifant Street, 6600 Kwanokuthula',
+  website: 'bloodlinemedicaltech.com',
+  websiteHref: 'https://bloodlinemedicaltech.com',
+} as const
+
+export const LEGAL = {
+  legalNotice: {
+    label: 'Legal Notice',
+    href: 'https://bloodlinemedicaltech.com/legal-notice',
+  },
+  privacyPolicy: {
+    label: 'Privacy Policy',
+    href: 'https://bloodlinemedicaltech.com/privacy',
+  },
+  popiaNote:
+    'South African privacy law (POPIA) applies to personal information handled through this site. See our Privacy Policy.',
+} as const
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  { id: 'home', label: 'Home', href: '/', note: 'Home page' },
+  { id: 'solutions', label: 'Solutions', href: '/solutions.html', note: 'Solutions page' },
+  { id: 'innovation', label: 'Innovation', href: '/innovation.html', note: 'Innovation page' },
+  {
+    id: 'mobile-healthcare',
+    label: 'Mobile Healthcare',
+    href: '/mobile-healthcare.html',
+    note: 'Mobile Healthcare page',
+  },
+  {
+    id: 'our-story',
+    label: 'Our Story',
+    href: '/our-story.html',
+    note: 'Our Story page',
+  },
+  {
+    id: 'request-demo',
+    label: 'Request Demo',
+    href: '/#contact',
+    note: 'Verified phone/email; no form in M1',
+  },
+] as const
+
+export const HERO = {
+  title: 'Healthcare Information When It Matters Most',
+  paragraph:
+    'Bloodline Medical Tech provides secure digital medical profiles accessible through QR technology, enabling healthcare professionals to access critical patient information quickly during emergencies. Our innovative platform helps improve patient safety, reduce treatment delays, and support better healthcare outcomes through instant access to life-saving medical information.',
+  ctaLabel: 'Learn More',
+  ctaHref: '#mission',
+} as const
+
+export const MISSION = {
+  title: 'Connecting Patients, Healthcare Providers, and Life-Saving Information',
+  paragraph:
+    'At Bloodline Medical Tech, we believe that access to accurate medical information can save lives. Our mission is to transform emergency healthcare through innovative digital solutions that provide instant access to critical patient information. By combining technology, security, and accessibility, we are building a future where healthcare professionals can make faster, safer, and more informed decisions during emergencies.',
+  ctaLabel: 'Learn More',
+  ctaHref: '#solutions',
+} as const
+
+export interface EmergencyStep {
+  title: string
+}
+
+export const EMERGENCY_STEPS: readonly EmergencyStep[] = [
+  { title: 'Patient / QR profile' },
+  { title: 'Healthcare professional / instant access' },
+  { title: 'Critical information / during emergencies' },
+] as const
+
+export interface Solution {
+  title: string
+  blurb: string
+}
+
+export const SOLUTIONS: readonly Solution[] = [
+  {
+    title: 'QR Medical Profile System',
+    blurb: 'Secure digital medical profiles accessible through QR technology, providing instant access to critical patient information during emergencies..',
+  },
+  {
+    title: 'Medical App Concept',
+    blurb: 'An intuitive mobile platform designed to streamline communication between patients and healthcare professionals, offering appointment scheduling and secure messaging.',
+  },
+  {
+    title: 'Smart Emergency Bracelet',
+    blurb: 'A life-saving wearable device that alerts emergency services with crucial medical information and location data, ensuring timely assistance.',
+  },
+  {
+    title: 'Patient Safety Features',
+    blurb: 'Advanced safety protocols integrated into our products, including real-time monitoring and alerts to enhance patient safety across all scenarios.',
+  },
+  {
+    title: 'Mobile Emergency Unit',
+    blurb: 'A fully equipped, rapid-response unit designed to provide immediate medical care in emergency situations, especially in remote locations.',
+  },
+  {
+    title: 'Telemedicine Services',
+    blurb: 'Bringing healthcare to your home with virtual consultations, allowing patients to connect with doctors anytime, anywhere.',
+  },
+] as const
+
+export const SOLUTIONS_SECTION = {
+  eyebrow: 'EXPLORE SOLUTIONS',
+  title: 'Our Solutions',
+  caption: 'As published on bloodlinemedicaltech.com/solutions.',
+} as const
+
+export const SOLUTIONS_HERO = {
+  eyebrow: 'EXPLORE SOLUTIONS',
+  title: 'Fast access .Better Decisions. Better Outcomes',
+  paragraph:
+    'Bloodline Medical Tech is committed to improving patient safety through innovative digital healthcare solutions. Our QR Medical Profile System connects patients, healthcare providers, and life-saving information, ensuring that critical medical data is available when and where it is needed most.',
+  ctaLabel: 'Our Solutions',
+  ctaHref: '#solutions-list',
+} as const
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+export const SOLUTIONS_FAQS: readonly FaqItem[] = [
+  {
+    question: 'What is the QR Medical Profile System?',
+    answer:
+      "It's a secure digital profile that stores essential medical information, making it easily accessible during emergencies.",
+  },
+  {
+    question: 'How does the Smart Emergency Bracelet work?',
+    answer:
+      'The bracelet connects to emergency services to provide instant access to vital health data and location during a crisis.',
+  },
+  {
+    question: 'What features are included in the Medical App?',
+    answer:
+      'Our app includes appointment scheduling, secure messaging, and access to medical records to facilitate communication.',
+  },
+  {
+    question: 'What services do you offer for telemedicine?',
+    answer:
+      'We provide virtual consultations, health screenings, and follow-up care through our dedicated telemedicine platform.',
+  },
+  {
+    question: 'Is my data secure with your solutions?',
+    answer:
+      'Absolutely. We prioritize data security and use encryption protocols to protect all patient information.',
+  },
+  {
+    question: 'Can I access your services from anywhere?',
+    answer:
+      'Yes, our solutions are designed to be accessible from various devices, ensuring you can reach outstanding care wherever you are.',
+  },
+] as const
+
+export const FAQ_SECTION = {
+  title: 'FAQs',
+} as const
+
+export const INNOVATION = {
+  title: 'Innovation gallery',
+  statement:
+    'Bloodline Medical Tech is developing secure digital healthcare solutions that provide instant access to critical medical information during emergencies. Our technologies are designed to improve patient safety, support healthcare professionals, and enhance healthcare delivery across South Africa and beyond.',
+  note: 'Photographs are genuine, licensable documentary images chosen for their direct subject tie to each published concept. No generated or stock imagery is used.',
+} as const
+
+export const INNOVATION_HERO = {
+  title: 'Innovating the Future of Emergency Healthcare',
+  paragraph:
+    'At Bloodline Medical Tech, we are committed to developing innovative healthcare solutions that improve patient safety, emergency response, and access to critical medical information. From our QR Medical Profile System to future technologies such as smart wearables and medical drone support, our mission is to create healthcare solutions that save lives and improve outcomes.',
+  ctaLabel: 'REQUEST DEMO',
+  ctaHref: '/#contact',
+} as const
+
+export interface RoadmapItem {
+  title: string
+  blurb: string
+}
+
+export const INNOVATION_ROADMAP_SECTION = {
+  title: 'Future Innovation Roadma',
+} as const
+
+export const INNOVATION_ROADMAP: readonly RoadmapItem[] = [
+  {
+    title: 'Medical Drone Technology',
+    blurb: 'Exploring advanced drone solutions for the rapid delivery of blood, medication, and emergency medical supplies.',
+  },
+  {
+    title: 'Emergency Blood Delivery Systems',
+    blurb: 'Developing technologies that support faster access to life-saving blood products during critical emergencies.',
+  },
+  {
+    title: 'Rural Healthcare Support Solutions',
+    blurb: 'Creating innovative healthcare technologies that improve access to medical information and emergency services in underserved communities.',
+  },
+  {
+    title: 'AI-Driven Patient Safety Features',
+    blurb: 'Integrating AI into our medical solutions to enhance patient safety and improve healthcare delivery.',
+  },
+] as const
+
+export const FUTURE_TECHNOLOGY_ROADMAP = {
+  title: 'Future Technology Roadmap',
+  paragraph: 'We are committed to pioneering future technologies that address evolving healthcare challenges and needs.',
+} as const
+
+export const DIGITAL_HEALTH_INNOVATION = {
+  title: 'Digital Health Innovation',
+  paragraph: 'Developing secure digital healthcare solutions that improve patient safety, emergency response, and access to critical medical information.',
+} as const
+
+export const INNOVATION_CLOSING = {
+  eyebrow: 'Transforming Healthcare Through Innovation',
+  title: 'Innovation. Precision. Life',
+  paragraph:
+    'Bloodline Medical Tech is developing secure digital healthcare solutions that provide instant access to critical medical information during emergencies. Our technologies are designed to improve patient safety, support healthcare professionals, and enhance healthcare delivery across South Africa and beyond.',
+} as const
+
+export const MOBILE_HEALTHCARE_HERO = {
+  eyebrow: 'Health Mobile .',
+  title: 'Mobile Healthcare without Boundries',
+  paragraph:
+    'Bloodline Medical Tech provides secure mobile access to critical patient information through innovative digital healthcare solutions. Our platform enables healthcare professionals and emergency responders to access essential medical details quickly and securely, helping improve patient safety and emergency care outcomes.',
+  ctaLabel: 'View Medical Profile System',
+  ctaHref: '/solutions.html',
+} as const
+
+export const MOBILE_HEALTHCARE_SECTION = {
+  title: 'Transforming Healthcare Through Technology',
+} as const
+
+export const MOBILE_HEALTHCARE_ITEMS: readonly Solution[] = [
+  {
+    title: 'Mobile Emergency Unit',
+    blurb: 'Deploying quick-response medical units that deliver life-saving services right where you need them.',
+  },
+  {
+    title: 'Telemedicine Services',
+    blurb: 'Utilizing advanced technology to provide remote consultations, ensuring patients receive care when they need it most.',
+  },
+  {
+    title: 'Community Healthcare',
+    blurb: 'Connecting local healthcare providers with communities to enhance access and support for everyone.',
+  },
+  {
+    title: 'Smart Emergency Bracelet',
+    blurb: 'A wearable device that keeps track of your health metrics and connects you to emergency services seamlessly.',
+  },
+  {
+    title: 'Patient Safety Monitoring',
+    blurb: 'Implementing cutting-edge solutions to monitor and ensure patient safety in real-time.',
+  },
+  {
+    title: 'QR Medical Profile System',
+    blurb: "An innovative system that allows quick access to patient's medical history via QR codes.",
+  },
+] as const
+
+export const WHY_BLOODLINE = {
+  title: 'Why Bloodline Matters',
+  visionTitle: 'Our Vision',
+  visionParagraph:
+    'Every second counts in a medical emergency. Bloodline Medical Tech is developing innovative healthcare technologies designed to provide secure, instant access to critical patient information when it matters most. Our vision is to improve emergency response, patient safety, and healthcare accessibility across South Africa and beyond.',
+} as const
+
+export const OUR_STORY_HERO = {
+  eyebrow: 'Our Story .',
+  title: 'Our Story – Inspired by a Need to Save Lives',
+  paragraphs: [
+    'Bloodline Medical Tech was born from a simple but powerful question: What if critical medical information could be available instantly during an emergency?',
+    'We recognized the challenges faced by patients, families, healthcare professionals, and emergency responders when vital medical information is not immediately accessible.',
+    'Our mission is to develop innovative healthcare technologies that improve patient safety, support emergency response, and connect people to life-saving information when every second counts.',
+    'Bloodline is more than a technology company—it is a vision for a safer, smarter, and more connected healthcare future.',
+  ],
+} as const
+
+export const OUR_JOURNEY = {
+  title: 'OUR JOURNEY',
+  items: ['Why Bloodline Exists', 'Vision'],
+} as const
+
+export const CONTACT_INTRO = {
+  title: 'Get in Touch with Us',
+  paragraph:
+    "We'd love to hear from you! For inquiries, partnerships, or feedback, please reach out through the form below. Our team is here to assist you with any questions or details you may need about our innovative solutions.",
+} as const
+
+export const CTA_BAND = {
+  title: 'Transforming Healthcare Today',
+  paragraph: 'Join us in leading the way in medical innovation.',
+  ctaLabel: 'Get Started',
+  ctaHref: '#contact',
+} as const
+
+export const CONTACT_SECTION = {
+  title: 'Get in Touch with Us',
+  onThisPageHeading: 'On this page',
+  legalHeading: 'Legal & privacy',
+  bottomBar: 'bloodlinemedicaltech.com · South Africa',
+  previewLabel: 'Preview — not release-approved · 2026-12-23',
+} as const
+
+export interface GenuinePhoto {
+  id: string
+  src: string
+  width: number
+  height: number
+  alt: string
+  subject: string
+  credit: string
+  licence: string
+  creditUrl: string
+}
+
+export const PHOTOS = {
+  logo: {
+    src: '/logo.png',
+    width: 108,
+    height: 72,
+    alt: 'Bloodline Medical Tech',
+  },
+  heroParamedics: {
+    id: 'P1',
+    src: '/photos/sa-pretoria-paramedics.jpg',
+    width: 1280,
+    height: 857,
+    alt: 'Paramedics loading a patient into an air ambulance in Pretoria, South Africa',
+    subject: 'Emergency medical response (South Africa)',
+    credit: 'ER24 EMS (Pty) Ltd.',
+    licence: 'CC BY-SA 2.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Pretoria_paramedics.jpg',
+  },
+  emergencyResponse: {
+    id: 'P3',
+    src: '/photos/sa-er24-ambulance.jpg',
+    width: 1280,
+    height: 853,
+    alt: 'ER24 private ambulance on a South African road',
+    subject: 'Emergency ambulance (South Africa)',
+    credit: 'Bob Adams (Flickr)',
+    licence: 'CC BY-SA 2.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:ER24_Toyota_Quantum_private_ambulance_(16407243221).jpg',
+  },
+  medicalAlertBracelet: {
+    id: 'P4',
+    src: '/photos/medical-alert-bracelet.jpg',
+    width: 1200,
+    height: 1120,
+    alt: 'Engraved medical alert bracelet listing medical conditions and allergies',
+    subject: 'Wearable medical identification',
+    credit: 'RexxS',
+    licence: 'CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Medical_alert_bracelet_4.jpg',
+  },
+  medicalDrone: {
+    id: 'P5',
+    src: '/photos/package-copter.jpg',
+    width: 1091,
+    height: 690,
+    alt: 'Microdrones package copter used for rapid delivery of medical and urgent supplies',
+    subject: 'Drone delivery technology',
+    credit: 'Frankhöffner',
+    licence: 'CC BY-SA 3.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Package_copter_microdrones_dhl.jpg',
+  },
+  phoneConsultation: {
+    id: 'P6',
+    src: '/photos/phone-consultation.jpg',
+    width: 1280,
+    height: 853,
+    alt: 'Doctor conducting a remote consultation by phone',
+    subject: 'Remote consultation / telemedicine',
+    credit: 'Mona Hassan Abo-Abda',
+    licence: 'CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Covid_19_Doctor_Phone_Consultation.jpg',
+  },
+  emergencyDepartment: {
+    id: 'P7',
+    src: '/photos/sa-edumbe-ambulance-bay.jpg',
+    width: 600,
+    height: 350,
+    alt: 'Ambulance bay at eDumbe Community Health Centre in KwaZulu-Natal, South Africa',
+    subject: 'Emergency care setting (South Africa)',
+    credit: 'Sanelerhoo (Wikimedia Commons)',
+    licence: 'CC0 1.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Ambulance_bay_of_edumbe_community_health_centre.jpg',
+  },
+  patientCareSA: {
+    id: 'P2',
+    src: '/photos/sa-patient-care.jpg',
+    width: 640,
+    height: 480,
+    alt: 'A paramedic preparing an intravenous infusion for a patient in South Africa',
+    subject: 'Patient care (South Africa)',
+    credit: 'Werner Vermaak',
+    licence: 'CC BY 2.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Patient_Care.jpg',
+  },
+} as const satisfies Record<string, GenuinePhoto | { src: string; width: number; height: number; alt: string }>
+
+/** Photograph order and exact solution mapping (solutions.tsx). */
+export const SOLUTION_PHOTOS: readonly GenuinePhoto[] = [
+  PHOTOS.patientCareSA,
+  PHOTOS.phoneConsultation,
+  PHOTOS.medicalAlertBracelet,
+  PHOTOS.heroParamedics,
+  PHOTOS.emergencyResponse,
+  PHOTOS.emergencyDepartment,
+]
+
+export const MOBILE_HEALTHCARE_PHOTOS: readonly GenuinePhoto[] = [
+  PHOTOS.emergencyResponse,
+  PHOTOS.phoneConsultation,
+  PHOTOS.emergencyDepartment,
+  PHOTOS.medicalAlertBracelet,
+  PHOTOS.heroParamedics,
+  PHOTOS.patientCareSA,
+]
+
+export const INNOVATION_ROADMAP_PHOTOS: readonly GenuinePhoto[] = [
+  PHOTOS.medicalDrone,
+  PHOTOS.emergencyResponse,
+  PHOTOS.emergencyDepartment,
+  PHOTOS.patientCareSA,
+]
+
+export const PHOTO_CREDITS: readonly GenuinePhoto[] = [
+  PHOTOS.heroParamedics,
+  PHOTOS.patientCareSA,
+  PHOTOS.emergencyResponse,
+  PHOTOS.medicalAlertBracelet,
+  PHOTOS.phoneConsultation,
+  PHOTOS.emergencyDepartment,
+  PHOTOS.medicalDrone,
+]
