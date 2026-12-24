@@ -15,7 +15,7 @@ export function Mission(): ReactElement {
       <div className="mission__grid" id="mobile-healthcare">
         <PhotoFigure photo={PHOTOS.heroParamedics} aspect="5 / 4" className="mission__photo" />
         <div className="mission__copy">
-          <p className="eyebrow">01 / The human need</p>
+          <p className="eyebrow">The human need</p>
           <h2 id="mission-title">{MISSION.title}</h2>
           <p>{MISSION.paragraph}</p>
           <CommandButton href={MISSION.ctaHref} variant="secondary">Learn about our solutions</CommandButton>

@@ -45,11 +45,13 @@ Digital product concepts (QR, mobile app, AI) use code-native explanatory
 illustrations, not photos presented as actual products or operational screens.
 No generated product photos, patient records, or working QR codes.
 
-Revision 3 puts the medical ID concept at the centre of the home page, using
+Revision 4 brings genuine emergency-care photography to the hero and uses a light medical palette with navy sections and restrained red accents. The medical ID concept remains in its own home-page section, using
 an original CSS-rendered card and phone with three selectable specimen views.
 The switcher is entirely local, never scans/collects data, and does not represent
 a functioning medical device or clinical workflow. The header and all other
-pages share the refined navy, glacier-blue and ruby visual system.
+pages share the light, navy and ruby visual system.
+
+- [Paramedic assisting a patient inside an ambulance](https://www.pexels.com/photo/paramedic-helping-a-man-6520081/): RDNE Stock project, [Pexels License](https://www.pexels.com/license/). Resized; illustrative photography, not Bloodline personnel or a live Bloodline operation.
 
 Navigation uses same-document page switching with root query URLs such as
 `/?page=solutions`, so static hosts and embedded review wrappers do not need

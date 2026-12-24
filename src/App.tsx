@@ -4,6 +4,7 @@ import { resolvePage } from './data/routing'
 import { PageShell } from './components/PageShell'
 import { Hero } from './sections/Hero'
 import { Mission } from './sections/Mission'
+import { IdentitySection } from './sections/IdentitySection'
 import { Solutions } from './sections/Solutions'
 import { Innovation } from './sections/Innovation'
 import { CtaBand } from './sections/CtaBand'
@@ -71,6 +72,7 @@ export function App(): ReactElement {
       <main id="main-content">
         <Hero />
         <Mission />
+        <IdentitySection />
         <Solutions />
         <Innovation />
         <CtaBand />

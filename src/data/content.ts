@@ -339,6 +339,17 @@ export const PHOTOS = {
     height: 72,
     alt: 'Bloodline Medical Tech',
   },
+  emergencyCareHero: {
+    id: 'P10',
+    src: '/photos/emergency-care-hero.jpg',
+    width: 1600,
+    height: 1067,
+    alt: 'A paramedic in navy medical scrubs attending to a patient in red inside an ambulance',
+    subject: 'Emergency patient care · illustrative photograph',
+    credit: 'RDNE Stock project (resized)',
+    licence: 'Pexels License',
+    creditUrl: 'https://www.pexels.com/photo/paramedic-helping-a-man-6520081/',
+  },
   heroParamedics: {
     id: 'P1',
     src: '/photos/sa-pretoria-paramedics.jpg',
@@ -441,6 +452,7 @@ export const PHOTOS = {
 } as const satisfies Record<string, GenuinePhoto | { src: string; width: number; height: number; alt: string }>
 
 export const PHOTO_CREDITS: readonly GenuinePhoto[] = [
+  PHOTOS.emergencyCareHero,
   PHOTOS.heroParamedics,
   PHOTOS.patientCareSA,
   PHOTOS.emergencyResponse,

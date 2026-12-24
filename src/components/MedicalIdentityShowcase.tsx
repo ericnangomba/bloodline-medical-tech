@@ -32,10 +32,10 @@ export function MedicalIdentityShowcase(): ReactElement {
           <span className="identity-device__foot">Not for clinical use</span>
         </div>
       </div>
-      <div className="identity-showcase__stage-label" aria-hidden="true">01 / CONNECTED CARE</div>
+      <div className="identity-showcase__stage-label" aria-hidden="true">CONNECTED CARE</div>
     </div>
     <div className="identity-showcase__controls" role="group" aria-label="Medical ID concept views">
-      {views.map((item,i)=><button key={item.label} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}><span>0{i+1}</span>{item.label}</button>)}
+      {views.map((item,i)=><button key={item.label} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}>{item.label}</button>)}
     </div>
     <p className="identity-showcase__note">Interactive illustration. No live record, clinical service or scannable code.</p>
   </div>

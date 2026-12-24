@@ -65,6 +65,8 @@ with sync_playwright() as p:
                 expect(dialog).not_to_be_visible()
                 expect(toggle).to_be_focused()
             if route=='/':
+                assert page.locator('.hero__index a span').count()==0
+                expect(page.locator('.hero__photo img')).to_have_attribute('src','/photos/emergency-care-hero.jpg')
                 for label, heading in [('Responder view','Critical information'), ('Care handover','Care handover'), ('Medical ID','Emergency medical ID')]:
                     control=page.get_by_role('button',name=label)
                     control.click()
@@ -83,6 +85,7 @@ with sync_playwright() as p:
                 page.screenshot(path=str(report/f'{label}-{width}.png'), full_page=True)
                 page.goto(base+route)
                 page.evaluate('document.fonts.ready')
+                page.evaluate("Promise.all(Array.from(document.images).filter(i=>i.loading==='eager').map(i=>i.decode()))")
                 page.screenshot(path=str(report/f'{label}-{width}-viewport.png'))
             if width==390 and route=='/':
                 page.get_by_role('button',name='Open menu').click()
