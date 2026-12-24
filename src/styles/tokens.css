@@ -28,6 +28,7 @@
   --bl-dark-raised:       #222A3B;  /* 8% white on ink */
   --bl-dark-line:         #3A4150;  /* 18% white on ink */
   --bl-dark-muted:        #A9ABB2;  /* 64% white on ink (7.78:1 on ink) */
+  --bl-dark-accent:       #7DD3A0;  /* light green accent on dark bands */
 
   /* Neutral placeholders & focus */
   --bl-placeholder:       #F1F1F2;  /* 6% ink on white, image loading frame */

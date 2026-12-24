@@ -76,7 +76,7 @@
   font-size: var(--bl-mono-readout);
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: #7DD3A0;
+  color: var(--bl-dark-accent);
 }
 
 .hero__title {
@@ -607,7 +607,7 @@
   font-size: var(--bl-mono-readout);
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: #7DD3A0;
+  color: var(--bl-dark-accent);
 }
 
 .solutions-hero__title {
@@ -638,7 +638,7 @@
 }
 
 .solutions-hero__figure .photo-figure__credit a:hover {
-  color: #7DD3A0;
+  color: var(--bl-dark-accent);
 }
 
 /* FAQ — hairline-divided native accordion, no numbered items or card grid. */
@@ -757,7 +757,7 @@
   font-size: var(--bl-mono-readout);
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: #7DD3A0;
+  color: var(--bl-dark-accent);
 }
 
 .statements {
@@ -824,7 +824,7 @@
   font-family: var(--bl-font-display);
   font-size: var(--bl-h3);
   font-weight: 600;
-  color: #7DD3A0;
+  color: var(--bl-dark-accent);
 }
 
 .vision__paragraph {

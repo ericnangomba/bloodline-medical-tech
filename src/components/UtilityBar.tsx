@@ -4,8 +4,8 @@ import { CONTACT } from '../data/content'
 /**
  * UtilityBar — §3 row 1: 36px tall, ink background, dark-muted mono 12px.
  * Left: phone + email. Right: address + website. Only verified details.
- * Address is hidden below 900px; email keeps a min-width:0 ellipsis so the
- * bar never overflows at 320px.
+ * Address is hidden below 600px and the phone below 360px, so the full email
+ * stays visible with zero horizontal overflow at 320px and above.
  */
 export function UtilityBar(): ReactElement {
   return (

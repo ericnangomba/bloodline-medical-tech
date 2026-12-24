@@ -324,6 +324,14 @@ button {
   white-space: nowrap;
 }
 
+/* Below 360px the phone would push the full email past the viewport edge;
+   the phone remains available in the footer and mobile drawer. */
+@media (max-width: 359px) {
+  .utility-bar__group--left .contact-link {
+    display: none;
+  }
+}
+
 /* §2 sticky header — 72px desktop / 64px mobile, surface bg, hairline bottom. */
 .site-header {
   position: sticky;
