@@ -100,7 +100,7 @@ button {
   z-index: 100;
   transform: translateY(-160%);
   background: var(--bl-ink);
-  color: #FFFFFF;
+  color: var(--bl-surface);
   padding: 12px 16px;
   font-size: var(--bl-button);
   font-weight: 700;
@@ -204,7 +204,7 @@ button {
 
 .btn--primary {
   background: var(--bl-accent);
-  color: #FFFFFF;
+  color: var(--bl-surface);
 }
 
 .btn--primary:hover {
@@ -259,8 +259,13 @@ button {
 }
 
 .nav-link:hover::after,
-.nav-link:focus-visible::after {
+.nav-link:focus-visible::after,
+.nav-link[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--bl-accent);
 }
 
 /* §4 tel/email links underline on hover. */
@@ -306,7 +311,7 @@ button {
 }
 
 .utility-bar a:hover {
-  color: #FFFFFF;
+  color: var(--bl-surface);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -316,11 +321,7 @@ button {
 }
 
 .utility-bar__email {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 22ch;
 }
 
 /* §2 sticky header — 72px desktop / 64px mobile, surface bg, hairline bottom. */
@@ -330,6 +331,10 @@ button {
   z-index: 40;
   background: var(--bl-surface);
   border-bottom: 1px solid var(--bl-border);
+}
+
+.site-header[data-scroll-state="scrolled"] {
+  border-bottom-color: var(--bl-border-strong);
 }
 
 .site-header__inner {
@@ -470,6 +475,10 @@ button {
 
 .mobile-drawer__item:hover {
   color: var(--bl-signal-text);
+}
+
+.mobile-drawer__item[aria-current="page"] {
+  color: var(--bl-accent);
 }
 
 .mobile-drawer__foot {

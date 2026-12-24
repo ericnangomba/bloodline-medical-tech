@@ -58,7 +58,7 @@ export function QRAccessSchematic({ className = '' }: QRAccessSchematicProps): R
           <path d="M140 40h-14M140 64h-14M140 88h-14" />
           <path d="M232 40h-14M232 64h-14M232 88h-14" />
         </g>
-        <g fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="9" fill="currentColor">
+        <g fontFamily="var(--bl-font-mono)" fontSize="9" fill="currentColor">
           <text x="148" y="58">Allergies —</text>
           <text x="148" y="76">Blood type —</text>
           <text x="148" y="94">Emergency contact —</text>

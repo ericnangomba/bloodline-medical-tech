@@ -11,7 +11,7 @@ import { ContactFooter } from './ContactFooter'
  */
 export function OurStoryPage(): ReactElement {
   return (
-    <PageShell pageLabel="our story page">
+    <PageShell currentPage="our-story">
       <main id="main-content">
         <section className="solutions-hero" id="top" aria-labelledby="story-hero-title">
           <div className="container solutions-hero__grid">

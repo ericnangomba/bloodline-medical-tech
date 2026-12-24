@@ -13,6 +13,7 @@ import {
 import { PageShell } from '../components/PageShell'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
+import { photoFor } from '../data/photoFor'
 import { ContactFooter } from './ContactFooter'
 
 /**
@@ -23,7 +24,7 @@ import { ContactFooter } from './ContactFooter'
  */
 export function InnovationPage(): ReactElement {
   return (
-    <PageShell pageLabel="innovation page">
+    <PageShell currentPage="innovation">
       <main id="main-content">
         <section className="solutions-hero" id="top" aria-labelledby="innovation-hero-title">
           <div className="container solutions-hero__grid">
@@ -59,7 +60,7 @@ export function InnovationPage(): ReactElement {
                     <p className="solution-band__blurb">{item.blurb}</p>
                   </div>
                   <PhotoFigure
-                    photo={INNOVATION_ROADMAP_PHOTOS[i] as (typeof INNOVATION_ROADMAP_PHOTOS)[number]}
+                    photo={photoFor(INNOVATION_ROADMAP_PHOTOS, i)}
                     aspect="16 / 10"
                     className="solution-band__figure"
                   />

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { SOLUTIONS, SOLUTIONS_SECTION, SOLUTION_PHOTOS } from '../data/content'
 import { PhotoFigure } from '../components/PhotoFigure'
+import { photoFor } from '../data/photoFor'
 
 /**
  * Six alternating editorial bands — exact published solution copy, each paired
@@ -24,7 +25,7 @@ export function Solutions(): ReactElement {
                 <p className="solution-band__blurb">{solution.blurb}</p>
               </div>
               <PhotoFigure
-                photo={SOLUTION_PHOTOS[i] as (typeof SOLUTION_PHOTOS)[number]}
+                photo={photoFor(SOLUTION_PHOTOS, i)}
                 aspect="16 / 10"
                 className="solution-band__figure"
               />

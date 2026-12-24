@@ -10,6 +10,7 @@ import {
 import { PageShell } from '../components/PageShell'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
+import { photoFor } from '../data/photoFor'
 import { ContactFooter } from './ContactFooter'
 
 /**
@@ -20,7 +21,7 @@ import { ContactFooter } from './ContactFooter'
  */
 export function MobileHealthcarePage(): ReactElement {
   return (
-    <PageShell pageLabel="mobile healthcare page">
+    <PageShell currentPage="mobile-healthcare">
       <main id="main-content">
         <section className="solutions-hero" id="top" aria-labelledby="mobile-hero-title">
           <div className="container solutions-hero__grid">
@@ -59,9 +60,7 @@ export function MobileHealthcarePage(): ReactElement {
                     <p className="solution-band__blurb">{item.blurb}</p>
                   </div>
                   <PhotoFigure
-                    photo={
-                      MOBILE_HEALTHCARE_PHOTOS[i] as (typeof MOBILE_HEALTHCARE_PHOTOS)[number]
-                    }
+                    photo={photoFor(MOBILE_HEALTHCARE_PHOTOS, i)}
                     aspect="16 / 10"
                     className="solution-band__figure"
                   />

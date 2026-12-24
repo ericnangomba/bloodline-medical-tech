@@ -11,6 +11,7 @@ import {
 import { PageShell } from '../components/PageShell'
 import { CommandButton } from '../components/CommandButton'
 import { PhotoFigure } from '../components/PhotoFigure'
+import { photoFor } from '../data/photoFor'
 import { ContactFooter } from './ContactFooter'
 
 /**
@@ -20,7 +21,7 @@ import { ContactFooter } from './ContactFooter'
  */
 export function SolutionsPage(): ReactElement {
   return (
-    <PageShell pageLabel="solutions page">
+    <PageShell currentPage="solutions">
       <main id="main-content">
         <section className="solutions-hero" id="top" aria-labelledby="solutions-hero-title">
           <div className="container solutions-hero__grid">
@@ -58,7 +59,7 @@ export function SolutionsPage(): ReactElement {
                     <p className="solution-band__blurb">{solution.blurb}</p>
                   </div>
                   <PhotoFigure
-                    photo={SOLUTION_PHOTOS[i] as (typeof SOLUTION_PHOTOS)[number]}
+                    photo={photoFor(SOLUTION_PHOTOS, i)}
                     aspect="16 / 10"
                     className="solution-band__figure"
                   />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactElement } from 'react'
-import { CONTACT, NAV_ITEMS } from '../data/content'
+import { CONTACT, NAV_ITEMS, type NavItemId } from '../data/content'
 import { CloseGlyph } from '../components/icons'
 import { BrandLogo } from '../components/BrandLogo'
 
@@ -9,7 +9,13 @@ import { BrandLogo } from '../components/BrandLogo'
  * phone + email, focus trap, Escape closes, body scroll lock,
  * focus returns to the trigger.
  */
-export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }): ReactElement {
+interface MobileDrawerProps {
+  currentPage: NavItemId
+  open: boolean
+  onClose: () => void
+}
+
+export function MobileDrawer({ currentPage, open, onClose }: MobileDrawerProps): ReactElement {
   const closeRef = useRef<HTMLButtonElement | null>(null)
   const panelRef = useRef<HTMLDivElement | null>(null)
 
@@ -89,7 +95,12 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
           <ul className="mobile-drawer__list">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
-                <a className="mobile-drawer__item" href={item.href} onClick={onClose}>
+                <a
+                  className="mobile-drawer__item"
+                  href={item.href}
+                  onClick={onClose}
+                  aria-current={item.id === currentPage ? 'page' : undefined}
+                >
                   {item.label}
                 </a>
               </li>

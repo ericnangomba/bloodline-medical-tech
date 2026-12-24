@@ -23,7 +23,7 @@ export function App(): ReactElement {
   if (path.endsWith('/our-story.html')) return <OurStoryPage />
 
   return (
-    <PageShell pageLabel="landing page">
+    <PageShell currentPage="home">
       <main id="main-content">
         <Hero />
         <Mission />
